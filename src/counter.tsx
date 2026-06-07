@@ -2,15 +2,21 @@ import { useState } from "react";
 import Child from "./child";
 function Counter(){
     const [count,setCount]=useState(0);
-    console.log("render");
-    console.log(count);
+     console.log("Before return:", count);
     return (
         <>
         <div className="flex items-center justify-between">
         <p>Count: {count}</p>
         <button onClick={()=>{
-            setCount(count+1)
-            console.log(count);}}>click me to increment</button>
+           // setCount(count + 1);
+           // console.log("count1:" +count)
+           // setCount(count + 1);
+           // console.log("count1:" +count)
+            setCount(prev=>prev+1);
+            console.log("count1:" +count)
+            setCount(prev=>prev+1);
+            console.log("count2:" +count)
+}}>click me to increment</button>
         <Child/>
         </div>
         </>
@@ -18,3 +24,21 @@ function Counter(){
     
 }
 export default Counter;
+
+// User Click
+//     ↓
+// Event Handler Starts
+//     ↓
+// setState()
+// setState()
+// setState()
+//     ↓
+// Updates Added To Queue
+//     ↓
+// Event Handler Finishes
+//     ↓
+// React Processes Queue
+//     ↓
+// Render Phase
+//     ↓
+// Commit Phase
