@@ -1,106 +1,78 @@
-import { useState ,useEffect} from "react";
-
+import { useState,useEffect } from "react";
 function Counter(){
     const [count,setCount]=useState(0);
-    useEffect (() => {
-       console.log("effect",count);
-       return()=>{
-        console.log("cleanup",count);
-       }
-     },[count]);
-     return (
-    <button onClick={()=>{setCount(count=>count+1)
-        console.log(count)}
-    }>
-      Click : {count}
-    </button>
-  );
+     useEffect(()=>{
+        setInterval(()=>{
+            console.log("interval",count);
+        },1000);
+    },[count])
+    return (
+        <>
+        <div className="flex items-center justify-between">
+        <p>Count: {count}</p>
+        <button onClick={()=>{
+            setCount(prev=>prev+1);
+            console.log("count:" +count)
+        }}>click me to increment</button>
+        </div>
+        </>
+    )
+    
 }
-export default Counter
+export default Counter;
 
 
-// Final console:
-
-// Effect 0
-// Cleanup 0
-// Effect 1
-
-
-// Why Cleanup Prints 0 Instead of 1
-
-// This is where stale closures show up again.
-
-// The cleanup belongs to the effect created during:
-
-// Render #1
-// count = 0
-
-// So its closure contains:
-
-// count = 0
-
-// forever.
-
-// When React later calls that cleanup, it prints:
-
-// Cleanup 0
-
-// not
-
-// Cleanup 1
 // Visual Timeline
-// Render #1
-// count = 0
-//       ↓
-// Effect #1 created
-//       ↓
-// Commit
-//       ↓
-// Effect 0
+// Click 0
+// ↓
+// Interval A
+// ↓
+// prints 0 forever
 
-// User clicks.
 
-// Render #2
-// count = 1
-//       ↓
-// Effect #2 created
+// Click 1
+// ↓
+// Interval B
+// ↓
+// prints 1 forever
 
-// Before Effect #2 runs:
 
-// Cleanup Effect #1
 
-// prints:
+// Click 2
+// ↓
+// Interval C
+// ↓
+// prints 2 forever
 
-// Cleanup 0
 
-// Then:
 
-// Effect 1
+// Click 3
+// ↓
+// Interval D
+// ↓
+// prints 3 forever
 
-// runs.
 
-// Senior Developer Mental Model
 
-// Every effect has two parts:
+// After some time:
 
-// Setup
-// Cleanup
+// 0
+// 1
+// 2
+// 3
+// 4
+// 5
+// 6
+// 7
+// 8
+// 9
 
-// React guarantees:
+// appear repeatedly.
 
-// Old Cleanup
-//       ↓
-// New Setup
+// Not because React is restoring old state.
 
-// whenever dependencies change.
+// Not because state became stale.
 
-// Think:
+// But because: 10 different intervals exist.
 
-// Effect(count=0)
-//         ↓
-// count changes
-//         ↓
-// Cleanup(count=0)
-//         ↓
-// Effect(count=1)
-
+// Each interval remembers the value that existed when it was created.
