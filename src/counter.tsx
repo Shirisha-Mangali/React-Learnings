@@ -3,6 +3,11 @@ import Child from "./child";
 function Counter(){
     const [count,setCount]=useState(0);
      console.log("Before return:", count);
+     const handleClick=()=>{
+        setTimeout(()=>{
+            console.log(count);
+        },3000);
+     }
     return (
         <>
         <div className="flex items-center justify-between">
@@ -17,6 +22,8 @@ function Counter(){
             setCount(prev=>prev+1);
             console.log("count2:" +count)
 }}>click me to increment</button>
+
+            <button onClick={handleClick}>click me to log after 3 secs</button>
         <Child/>
         </div>
         </>
