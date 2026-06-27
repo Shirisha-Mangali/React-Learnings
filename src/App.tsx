@@ -1,14 +1,15 @@
 
 import './App.css'
-import Counter from './counter'
+import Child from './child';
+import Parent from './Parent';
 import {useState} from 'react'
 function App() {  
-  const [show,setShow]=useState(true);
+  const [isParent,setParent]=useState(false);
 
   return (
     <>
-    <button onClick={()=>setShow(!show)}>toggle</button>
-      {show && <Counter/> }
+    <button onClick={()=>setParent(!isParent)}>toggle</button>
+      {isParent ? <Parent/>:<Child/> }
     </>
   )
 }

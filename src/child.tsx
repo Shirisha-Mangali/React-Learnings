@@ -1,11 +1,10 @@
-import React from "react"
-const Child=React.memo(()=>{
-    console.log("child render")
+import React, { useState } from "react"
+const Child=()=>{
+    const [count,setCount]=useState(0)
     return (
         <>
-            <p>Child</p>       
-            <input type="text" placeholder="enter text"></input> 
+          <button onClick={()=>{setCount(prev=>prev+1)}}>child : {count} </button> 
         </>
     )
-})
+}
 export default Child
