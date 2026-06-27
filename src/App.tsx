@@ -1,12 +1,14 @@
 
 import './App.css'
 import Counter from './counter'
-
+import {useState} from 'react'
 function App() {  
+  const [show,setShow]=useState(true);
 
   return (
     <>
-      <Counter/> 
+    <button onClick={()=>setShow(!show)}>toggle</button>
+      {show && <Counter/> }
     </>
   )
 }
