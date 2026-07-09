@@ -1,17 +1,15 @@
+import { useEffect, useState, useRef } from "react";
 
-import './App.css'
-import Child from './child';
-import Parent from './Parent';
-import {useState} from 'react'
-function App() {  
-  const [isParent,setParent]=useState(false);
+function App() {
+  const fileRef=useRef<HTMLInputElement>(null);
 
   return (
     <>
-    <button onClick={()=>setParent(!isParent)}>toggle</button>
-      {isParent ? <Parent/>:<Child/> }
+      <input ref={fileRef} type="file"/>
+      <button onClick={()=>{
+        console.log(fileRef.current?.files)
+      }}>printFile</button>
     </>
-  )
+  );
 }
-
 export default App
