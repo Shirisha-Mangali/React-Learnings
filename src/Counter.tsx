@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
-function Parent(){
+function Counter(){
     const [count,setCount]=useState(0)
     return (
         <>
         <div className="flex items-center justify-between">
         <button onClick={()=>{
-            setCount(prev=>prev+1)}}>Parent: {count}</button>
+            setCount(prev=>prev+1)}}>count: {count}</button>
         </div>
         
         </>
     )
     
 }
-export default Parent;
+export default Counter;
 

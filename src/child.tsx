@@ -1,10 +1,16 @@
 import React, { useState } from "react"
-const Child=()=>{
-    const [count,setCount]=useState(0)
+
+    type props= {
+        user: {
+            name: string
+        };
+    };
+const Child=({user}: props)=>{
+    console.log("child render");
     return (
         <>
-          <button onClick={()=>{setCount(prev=>prev+1)}}>child : {count} </button> 
+          <h2>user.name</h2> 
         </>
     )
 }
-export default Child
+export default React.memo(Child);
